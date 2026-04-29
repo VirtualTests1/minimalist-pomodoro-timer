@@ -7,31 +7,133 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="">
     <title>Pomodoro by NBlancs</title>
-    <!-- Add Montserrat font -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <h1>Pomodoro Timer</h1>
-    <div id="timer">25:00</div>
-    <div class="slider-container">
-        <input type="range" id="timeSlider" min="1" max="60" value="25">
-        <div class="slider-labels">
-            <span>0</span>
-            <span>60</span>
+    
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="dashboard-section">
+                <h2 class="section-title">Focus Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <span class="stat-label">Today</span>
+                        <span class="stat-value" id="todayMinutes">0</span>
+                        <span class="stat-unit">min</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">This Week</span>
+                        <span class="stat-value" id="weekMinutes">0</span>
+                        <span class="stat-unit">min</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">This Month</span>
+                        <span class="stat-value" id="monthMinutes">0</span>
+                        <span class="stat-unit">min</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Pomodoros</span>
+                        <span class="stat-value" id="totalPomodoros">0</span>
+                        <span class="stat-unit">sessions</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Streak</span>
+                        <span class="stat-value" id="streakDays">0</span>
+                        <span class="stat-unit">days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-panel">
+                <h2 class="section-title">Reminder Settings</h2>
+                <div class="settings-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Sound Reminder</span>
+                    </label>
+                </div>
+                <div class="settings-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="popupToggle" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Popup Reminder</span>
+                    </label>
+                </div>
+                <div class="settings-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="sedentaryToggle" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Sedentary Reminder (50 min)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="center-panel">
+            <div class="timer-container">
+                <div class="progress-ring">
+                    <svg class="progress-ring-svg" width="280" height="280">
+                        <circle class="progress-ring-circle-bg" cx="140" cy="140" r="130"></circle>
+                        <circle class="progress-ring-circle" cx="140" cy="140" r="130"></circle>
+                    </svg>
+                    <div class="timer-display">
+                        <div id="timer" class="timer-text">25</div>
+                        <div id="timerSeconds" class="timer-seconds">00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preset-buttons">
+                <button class="preset-btn" data-minutes="10">10 min</button>
+                <button class="preset-btn" data-minutes="25">25 min</button>
+                <button class="preset-btn" data-minutes="45">45 min</button>
+                <button class="preset-btn" data-minutes="60">60 min</button>
+            </div>
+            
+            <div class="slider-container">
+                <input type="range" id="timeSlider" min="1" max="60" value="25">
+                <div class="slider-labels">
+                    <span>0</span>
+                    <span>60</span>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button id="startBtn">Start</button>
+                <button id="resetBtn">Reset</button>
+                <button id="historyBtn">View History</button>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="charts-section">
+                <h2 class="section-title">Daily Focus</h2>
+                <div class="chart-wrapper">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="charts-section">
+                <h2 class="section-title">Sessions Trend</h2>
+                <div class="chart-wrapper">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
         </div>
     </div>
+    
     <audio id="endSound" src="videoplayback.m4a" loop></audio>
-    <div class="buttons">
-        <button id="startBtn">Start</button>
-        <button id="historyBtn">View History</button>
-        <button id="resetBtn">Reset</button>
-    </div>
+    
     <div id="modal" class="modal">
         <div class="modal-content">
             <p>Session Over</p>
             <button id="modalCloseBtn">OK</button>
         </div>
     </div>
+    
     <div id="historyModal" class="modal">
         <div class="modal-content history-content">
             <h2>Session History</h2>
@@ -41,6 +143,14 @@
                 <button id="downloadTxtBtn">Download TXT</button>
                 <button id="historyCloseBtn">Close</button>
             </div>
+        </div>
+    </div>
+    
+    <div id="sedentaryModal" class="modal">
+        <div class="modal-content">
+            <p>Time to take a break!</p>
+            <p class="modal-subtext">You've been working for a while. Stand up, stretch, and rest your eyes.</p>
+            <button id="sedentaryCloseBtn">Got it</button>
         </div>
     </div>
 </body>
