@@ -21,6 +21,9 @@ const sedentaryToggle = document.getElementById('sedentaryToggle');
 const sedentaryModal = document.getElementById('sedentaryModal');
 const sedentaryCloseBtn = document.getElementById('sedentaryCloseBtn');
 
+const soundToggle = document.getElementById('soundToggle');
+const popupToggle = document.getElementById('popupToggle');
+
 const todayMinutesEl = document.getElementById('todayMinutes');
 const weekMinutesEl = document.getElementById('weekMinutes');
 const monthMinutesEl = document.getElementById('monthMinutes');
@@ -35,6 +38,8 @@ let intervalId = null;
 let sessionHistory = JSON.parse(localStorage.getItem('pomodoroHistory')) || [];
 
 let isSedentaryReminderEnabled = true;
+let isSoundReminderEnabled = true;
+let isPopupReminderEnabled = true;
 let sedentaryInterval = 50 * 60 * 1000;
 let sedentaryTimerId = null;
 let lastActivityTime = Date.now();
@@ -42,7 +47,7 @@ let lastActivityTime = Date.now();
 let barChart = null;
 let lineChart = null;
 
-const radius = 100;
+const radius = 130;
 const circumference = 2 * Math.PI * radius;
 
 function formatTime(seconds) {
@@ -486,9 +491,15 @@ function startTimer() {
                     btn.style.cursor = 'pointer';
                 });
                 
-                endSound.play();
                 addToHistory(timeSlider.value);
-                modal.style.display = 'flex';
+                
+                if (isSoundReminderEnabled) {
+                    endSound.play();
+                }
+                
+                if (isPopupReminderEnabled) {
+                    modal.style.display = 'flex';
+                }
             }
         }, 1000);
     } else {
@@ -581,8 +592,13 @@ function checkSedentary() {
 function triggerSedentaryReminder() {
     if (isRunning) return;
     
-    endSound.play();
-    sedentaryModal.style.display = 'flex';
+    if (isSoundReminderEnabled) {
+        endSound.play();
+    }
+    
+    if (isPopupReminderEnabled) {
+        sedentaryModal.style.display = 'flex';
+    }
 }
 
 function resetSedentaryTimer() {
@@ -635,6 +651,14 @@ sedentaryToggle.addEventListener('change', (e) => {
     toggleSedentaryReminder(e.target.checked);
 });
 
+soundToggle.addEventListener('change', (e) => {
+    isSoundReminderEnabled = e.target.checked;
+});
+
+popupToggle.addEventListener('change', (e) => {
+    isPopupReminderEnabled = e.target.checked;
+});
+
 presetButtons.forEach(btn => {
     btn.addEventListener('click', () => {
         const minutes = parseInt(btn.dataset.minutes);
@@ -652,6 +676,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDashboardStats();
     initCharts();
     toggleSedentaryReminder(sedentaryToggle.checked);
+    
+    isSoundReminderEnabled = soundToggle.checked;
+    isPopupReminderEnabled = popupToggle.checked;
 });
 
 timeSlider.addEventListener('input', updateTimeFromSlider);
