@@ -9,10 +9,255 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     background: linear-gradient(to bottom, #1a1a1a, #2d2d2d);
     color: white;
     font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    padding: 2rem 0 5rem 0;
+    overflow-y: auto;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: 0.05em;
+}
+
+.dashboard-section {
+    width: 100%;
+    max-width: 800px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.dashboard-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    min-width: 120px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-unit {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 0.25rem;
+}
+
+.charts-section {
+    width: 100%;
+    max-width: 800px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.charts-container {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.chart-wrapper {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.timer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.progress-ring {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring-svg {
+    transform: rotate(-90deg);
+    overflow: visible;
+}
+
+.progress-ring-circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.progress-ring-circle {
+    fill: none;
+    stroke: white;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s, stroke 0.3s;
+    transform: translate(5px, 5px);
+}
+
+.timer-display {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-text {
+    font-size: 4rem;
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    margin: 0;
+}
+
+.timer-seconds {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.25rem;
+}
+
+.preset-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.preset-btn {
+    min-width: 80px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.preset-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.preset-btn.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+}
+
+.settings-section {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.toggle-label input[type="checkbox"]:checked + .toggle-switch {
+    background: rgba(100, 200, 150, 0.6);
+}
+
+.toggle-label input[type="checkbox"]:checked + .toggle-switch::before {
+    transform: translateX(20px);
+}
+
+.toggle-text {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.modal-subtext {
+    font-size: 1rem !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-weight: normal !important;
+    margin-top: 0.5rem !important;
+}
+
+#timer {
+    font-size: 4rem;
+    font-weight: 200;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
 }
 
 h1 {
@@ -191,11 +436,72 @@ footer {
 @media screen and (max-width: 768px) {
     h1 {
         font-size: 2rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    body {
+        padding: 1rem 0 4rem 0;
+    }
+
+    .dashboard-section {
+        padding: 1rem;
+    }
+
+    .dashboard-stats {
+        gap: 0.75rem;
+    }
+
+    .stat-card {
+        min-width: 100px;
+        padding: 1rem 1.25rem;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+    }
+
+    .charts-section {
+        padding: 1rem;
+    }
+
+    .chart-wrapper {
+        min-width: 100%;
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    .timer-text {
+        font-size: 3rem;
+    }
+
+    .timer-seconds {
+        font-size: 1.25rem;
+    }
+
+    .progress-ring-svg {
+        width: 180px;
+        height: 180px;
+    }
+
+    .progress-ring-circle,
+    .progress-ring-circle-bg {
+        r: 80;
+        cx: 90;
+        cy: 90;
     }
 
     #timer {
-        font-size: 4rem;
+        font-size: 3rem;
+    }
+
+    .preset-buttons {
+        gap: 0.5rem;
+    }
+
+    .preset-btn {
+        min-width: 70px;
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
     }
 
     .slider-container {
